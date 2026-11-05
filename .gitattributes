@@ -3,3 +3,4 @@
 *.bit binary
 *.xsa binary
 *.ila binary
+*.bin binary
