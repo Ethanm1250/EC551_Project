@@ -1,0 +1,15 @@
+# Only track the project folders
+/foospga_capture/
+/foospga_capture_v2/
+
+# Vivado generated output
+*.cache/
+*.gen/
+*.runs/
+*.sim/
+*.ip_user_files/
+.Xil/
+*.jou
+*.log
+*.str
+*.wdb

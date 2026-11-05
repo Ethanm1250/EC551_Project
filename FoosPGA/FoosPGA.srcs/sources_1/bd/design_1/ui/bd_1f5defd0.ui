@@ -1,0 +1,52 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.813497",
+   "Default View_TopLeft":"113,-1114",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:24.0
+#  -string -flagsOSRD
+preplace port iic -pg 1 -lvl 5 -x 1890 -y -640 -defaultsOSRD
+preplace port mipi_phy_if_raspi -pg 1 -lvl 1 -x 370 -y 20 -defaultsOSRD -bot
+preplace portBus cam_enable -pg 1 -lvl 5 -x 1890 -y -760 -defaultsOSRD
+preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 2 -x 820 -y -350 -defaultsOSRD
+preplace inst axi_iic_0 -pg 1 -lvl 1 -x 300 -y -370 -defaultsOSRD
+preplace inst axi_smc -pg 1 -lvl 4 -x 1700 -y -350 -defaultsOSRD
+preplace inst rst_ps8_0_99M -pg 1 -lvl 3 -x 1370 -y -250 -defaultsOSRD
+preplace inst xlconstant_0 -pg 1 -lvl 1 -x 300 -y -490 -defaultsOSRD
+preplace inst mipi_csi2_rx_subsyst_0 -pg 1 -lvl 1 -x 300 -y -690 -defaultsOSRD
+preplace inst proc_sys_reset_0 -pg 1 -lvl 1 -x 300 -y -950 -defaultsOSRD
+preplace inst system_ila_0 -pg 1 -lvl 3 -x 1370 -y -930 -defaultsOSRD
+preplace inst capture_top_0 -pg 1 -lvl 2 -x 820 -y -930 -defaultsOSRD
+preplace netloc axi_iic_0_iic2intc_irpt 1 1 1 470 -370n
+preplace netloc rst_ps8_0_99M_peripheral_aresetn 1 0 4 120 -290 490J -460 NJ -460 1540
+preplace netloc xlconstant_0_dout 1 1 4 470J -650 NJ -650 1540J -760 NJ
+preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 0 4 100 -280 530 -450 1120 -350 N
+preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 0 3 90 -560 N -560 1110
+preplace netloc zynq_ultra_ps_e_0_pl_clk1 1 0 3 130 -1050 530J -730 1130
+preplace netloc proc_sys_reset_0_peripheral_aresetn 1 0 2 80 -1060 480
+preplace netloc capture_top_0_pix_valid 1 2 1 1180 -1070n
+preplace netloc capture_top_0_pix_sof 1 2 1 1110 -1040n
+preplace netloc capture_top_0_pix_eol 1 2 1 1140 -1020n
+preplace netloc capture_top_0_pix_eof 1 2 1 1150 -1000n
+preplace netloc capture_top_0_pix_data 1 2 1 1180 -1050n
+preplace netloc capture_top_0_pix_x 1 2 1 1170 -1030n
+preplace netloc capture_top_0_pix_y 1 2 1 1160 -1010n
+preplace netloc capture_top_0_locked 1 2 1 1180 -930n
+preplace netloc capture_top_0_line_len 1 2 1 1180 -910n
+preplace netloc capture_top_0_lines_per_frame 1 2 1 1180 -890n
+preplace netloc capture_top_0_frame_period 1 2 1 1110 -870n
+preplace netloc capture_top_0_frame_count 1 2 1 1110 -850n
+preplace netloc capture_top_0_stats_valid 1 2 1 1110 -830n
+preplace netloc capture_top_0_err_line_len 1 2 1 1110 -810n
+preplace netloc capture_top_0_err_sof_midline 1 2 1 1110 -790n
+preplace netloc axi_iic_0_IIC 1 1 4 480J -640 NJ -640 NJ -640 NJ
+preplace netloc axi_smc_M00_AXI 1 0 5 130 -550 NJ -550 NJ -550 NJ -550 1830
+preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM1_FPD 1 2 2 NJ -370 N
+preplace netloc axi_smc_M01_AXI 1 0 5 110 -570 NJ -570 NJ -570 NJ -570 1840
+preplace netloc mipi_phy_if_0_1 1 0 1 70 -750n
+preplace netloc mipi_csi2_rx_subsyst_0_video_out 1 1 1 470 -950n
+levelinfo -pg 1 -180 300 820 1370 1700 1890
+pagesize -pg 1 -db -bbox -sgen -320 -1520 2050 180
+"
+}
+0

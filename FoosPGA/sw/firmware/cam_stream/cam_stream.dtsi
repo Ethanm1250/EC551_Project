@@ -1,0 +1,71 @@
+/dts-v1/;
+/plugin/;
+
+/*
+ * cam_stream.dtsi -- device-tree overlay for the Stage 2 bitstream.
+ *
+ * Same as cam_test.dtsi, plus one thing: it turns on pl_clk1 at 200 MHz.
+ * The CSI-2 receiver needs an exact 200 MHz clock for its D-PHY, and we also
+ * run the video stream on it. If Linux never turns this clock on, the
+ * receiver sits dead and nothing arrives.
+ *
+ * Build and install:
+ *   dtc -@ -O dtb -o cam_stream.dtbo cam_stream.dtsi
+ */
+
+/ {
+    /* ---- Part 1: which bitstream to load into the FPGA ---- */
+    fragment@0 {
+        target = <&fpga_full>;
+        __overlay__ {
+            firmware-name = "cam_stream.bit.bin";
+            resets = <&zynqmp_reset 116>;        /* FPGA reset line 0 */
+        };
+    };
+
+    /* ---- Part 2: what hardware is inside that bitstream ---- */
+    fragment@1 {
+        target = <&amba>;
+        __overlay__ {
+            #address-cells = <2>;
+            #size-cells = <2>;
+
+            /* pl_clk0 = 100 MHz: the AXI clock for the I2C block and the
+               receiver's register port */
+            clocking0: clocking0 {
+                compatible = "xlnx,fclk";
+                clocks = <&zynqmp_clk 71>;       /* 71 = PL0 clock */
+                clock-output-names = "fabric_clk";
+                #clock-cells = <0>;
+                assigned-clocks = <&zynqmp_clk 71>;
+                assigned-clock-rates = <100000000>;
+            };
+
+            /* pl_clk1 = 200 MHz: D-PHY clock + video stream clock (NEW) */
+            clocking1: clocking1 {
+                compatible = "xlnx,fclk";
+                clocks = <&zynqmp_clk 72>;       /* 72 = PL1 clock */
+                clock-output-names = "video_clk";
+                #clock-cells = <0>;
+                assigned-clocks = <&zynqmp_clk 72>;
+                assigned-clock-rates = <200000000>;
+            };
+
+            /* The AXI IIC block (unchanged from Stage 1) */
+            axi_iic_0: i2c@b0000000 {
+                compatible = "xlnx,axi-iic-2.1", "xlnx,xps-iic-2.00.a";
+                reg = <0x0 0xb0000000 0x0 0x10000>;
+                clocks = <&zynqmp_clk 71>;
+                clock-names = "s_axi_aclk";
+                interrupt-parent = <&gic>;
+                interrupts = <0 89 4>;           /* pl_ps_irq0[0] = interrupt 89 */
+                #address-cells = <1>;
+                #size-cells = <0>;
+            };
+
+            /* The CSI-2 receiver's register port at 0xB001_0000 gets NO node
+               on purpose: no Linux driver should grab it. We read its status
+               registers directly with csi_status.py through /dev/mem. */
+        };
+    };
+};
