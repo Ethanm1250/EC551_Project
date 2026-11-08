@@ -20,7 +20,11 @@ python model/synth_paths.py      # regenerate vectors/synth/path_*.csv
 python model/track_int.py        # regenerate vectors/synth/expected_track_*.csv
 python model/plot_demo.py        # regenerate plots/
 python model/compare_models.py   # integer model vs float model
-python tb/track/run_tests.py     # run the RTL testbench (needs cocotb + Icarus)
+.venv-sim/bin/python.exe tb/track/run_tests.py   # run the RTL testbench
 ```
+
+The RTL testbench needs Icarus Verilog and the `.venv-sim` environment
+(one-time setup in `rtl/track/README.md`; packages in `requirements-sim.txt`).
+The model and plot scripts need only your normal Python with matplotlib.
 
 See `rtl/track/README.md` for details on the block and its tests.

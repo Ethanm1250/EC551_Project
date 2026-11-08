@@ -1,0 +1,4 @@
+# Simulation environment for tb/track (cocotb + Icarus Verilog).
+# On Windows, create the venv with MSYS2's Python (see README.md).
+cocotb==2.1.0
+pytest==9.2.0

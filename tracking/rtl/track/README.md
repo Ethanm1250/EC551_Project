@@ -77,16 +77,20 @@ Needs Icarus Verilog and cocotb. **On Windows, use MSYS2's Python, not the
 Microsoft Store Python** (the simulator can't load the Store Python's library):
 
 ```
-# one-time setup, from the repo root (MSYS2 ucrt64 with iverilog installed)
+# one-time setup, from tracking/ (MSYS2 ucrt64 with iverilog installed)
 C:/msys64/ucrt64/bin/python3.exe -m venv .venv-sim
-.venv-sim/bin/python.exe -m pip install cocotb
+.venv-sim/bin/python.exe -m pip install -r requirements-sim.txt
 
-# run all tests (about 30 s)
+# run all tests (about 30 s), from tracking/
+export PATH=/c/msys64/ucrt64/bin:$PATH    # if iverilog isn't already on PATH
 .venv-sim/bin/python.exe tb/track/run_tests.py
 .venv-sim/bin/python.exe tb/track/run_tests.py --waves   # also writes a waveform
 ```
 
-On Linux or macOS, any Python with `pip install cocotb` works.
+On Linux or macOS, any Python with `pip install -r requirements-sim.txt` works.
+
+matplotlib can't be installed into MSYS2's Python, so the plotting scripts
+(`model/plot_demo.py`, `model/compare_models.py`) run with your normal Python.
 
 To regenerate the test paths after changing the generator:
 `python model/synth_paths.py`, then rerun the tests.
