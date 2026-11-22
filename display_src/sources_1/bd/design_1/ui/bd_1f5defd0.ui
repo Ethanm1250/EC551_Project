@@ -1,0 +1,58 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"1.27911",
+   "Default View_TopLeft":"30,-369",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.7.1 2023-07-26 3bc4126617 VDI=43 GEI=38 GUI=JA:21.0
+#  -string -flagsOSRD
+preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 6 -x 2070 -y -60 -defaultsOSRD -resize 514 318
+preplace inst proc_sys_reset_0 -pg 1 -lvl 5 -x 1570 -y -310 -defaultsOSRD
+preplace inst clk_wiz_0 -pg 1 -lvl 2 -x 180 -y -230 -defaultsOSRD
+preplace inst util_vector_logic_0 -pg 1 -lvl 7 -x 2510 -y -150 -defaultsOSRD
+preplace inst v_tc_0 -pg 1 -lvl 5 -x 1570 -y -20 -defaultsOSRD
+preplace inst xlconstant_0 -pg 1 -lvl 2 -x 180 -y -350 -defaultsOSRD
+preplace inst xlconstant_1 -pg 1 -lvl 2 -x 180 -y -470 -defaultsOSRD
+preplace inst display_pipeline_0 -pg 1 -lvl 4 -x 1140 -y -80 -defaultsOSRD
+preplace inst tracking_display_cdc_0 -pg 1 -lvl 3 -x 580 -y -330 -defaultsOSRD
+preplace inst display_frame_commit_0 -pg 1 -lvl 2 -x 180 -y 150 -defaultsOSRD
+preplace inst xlconstant_2 -pg 1 -lvl 2 -x 180 -y -620 -defaultsOSRD
+preplace inst xlconstant_3 -pg 1 -lvl 2 -x 180 -y -720 -defaultsOSRD
+preplace inst temp_framebuffer_0 -pg 1 -lvl 4 -x 1140 -y -1110 -defaultsOSRD
+preplace netloc clk_wiz_0_clk_out1 1 1 5 40 40 310 -20 810 -370 1370 -130 1790
+preplace netloc clk_wiz_0_locked 1 2 3 320 -60 840 -360 1390
+preplace netloc display_frame_commit_0_frame_commit 1 2 1 400 -120n
+preplace netloc display_pipeline_0_dp_de 1 4 2 1350 -140 NJ
+preplace netloc display_pipeline_0_dp_hsync 1 4 2 1340J -160 N
+preplace netloc display_pipeline_0_dp_pixel 1 4 2 1360 -120 1750J
+preplace netloc display_pipeline_0_dp_vsync 1 4 2 1330 -170 1790J
+preplace netloc display_pipeline_0_fb_rd_addr 1 3 2 990 -620 1290
+preplace netloc display_pipeline_0_fb_rd_en 1 3 2 980 -610 1300
+preplace netloc proc_sys_reset_0_peripheral_aresetn 1 4 2 1400J -150 1740
+preplace netloc proc_sys_reset_0_peripheral_reset 1 1 5 50 50 390 -10 910 -350 1350J -210 1750
+preplace netloc temp_framebuffer_0_rd_data 1 3 2 970 -1190 1290
+preplace netloc tracking_display_cdc_0_dst_pred_valid 1 3 1 780 -370n
+preplace netloc tracking_display_cdc_0_dst_pred_y 1 3 1 880 -350n
+preplace netloc tracking_display_cdc_0_dst_track_update 1 3 1 960 -490n
+preplace netloc tracking_display_cdc_0_dst_trk_state 1 3 1 950 -470n
+preplace netloc tracking_display_cdc_0_dst_trk_x 1 3 1 940 -450n
+preplace netloc tracking_display_cdc_0_dst_trk_y 1 3 1 930 -430n
+preplace netloc tracking_display_cdc_0_dst_win_all 1 3 1 760 -170n
+preplace netloc tracking_display_cdc_0_dst_win_x0 1 3 1 860 -250n
+preplace netloc tracking_display_cdc_0_dst_win_x1 1 3 1 850 -230n
+preplace netloc tracking_display_cdc_0_dst_win_y0 1 3 1 830 -210n
+preplace netloc tracking_display_cdc_0_dst_win_y1 1 3 1 820 -190n
+preplace netloc util_vector_logic_0_Res 1 4 4 1400 -200 1760J -260 NJ -260 2650
+preplace netloc v_tc_0_active_video_out 1 3 3 990 160 N 160 1780
+preplace netloc v_tc_0_hsync_out 1 3 3 980 170 N 170 1760
+preplace netloc v_tc_0_vsync_out 1 1 5 50 230 N 230 790 180 N 180 1740
+preplace netloc xlconstant_0_dout 1 2 3 330 -50 870 -340 1320
+preplace netloc xlconstant_1_dout 1 2 3 310 -600 N -600 1380
+preplace netloc xlconstant_2_dout 1 2 2 N -620 890J
+preplace netloc xlconstant_3_dout 1 2 2 NJ -720 900
+preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 1 6 50 -40 NJ -40 770 -320 1330J -190 1770J -250 2350
+preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 1 6 40 -30 N -30 920 -330 1340 -180 1780 -240 2360
+levelinfo -pg 1 -750 -240 180 580 1140 1570 2070 2510 2680
+pagesize -pg 1 -db -bbox -sgen -750 -1200 2680 460
+"
+}
+0

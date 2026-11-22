@@ -1,0 +1,805 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x0",
+      "device": "xck26-sfvc784-2LV-c",
+      "gen_directory": "../../../../ec551_project_stuff.gen/sources_1/bd/design_1",
+      "name": "design_1",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "Hierarchical",
+      "tool_version": "2024.1"
+    },
+    "design_tree": {
+      "zynq_ultra_ps_e_0": "",
+      "proc_sys_reset_0": "",
+      "clk_wiz_0": "",
+      "util_vector_logic_0": "",
+      "v_tc_0": "",
+      "xlconstant_0": "",
+      "xlconstant_1": "",
+      "display_pipeline_0": "",
+      "tracking_display_cdc_0": "",
+      "display_frame_commit_0": "",
+      "xlconstant_2": "",
+      "xlconstant_3": "",
+      "temp_framebuffer_0": ""
+    },
+    "components": {
+      "zynq_ultra_ps_e_0": {
+        "vlnv": "xilinx.com:ip:zynq_ultra_ps_e:3.5",
+        "ip_revision": "3",
+        "xci_name": "design_1_zynq_ultra_ps_e_0_0",
+        "xci_path": "ip\\design_1_zynq_ultra_ps_e_0_0\\design_1_zynq_ultra_ps_e_0_0.xci",
+        "inst_hier_path": "zynq_ultra_ps_e_0",
+        "parameters": {
+          "PSU_DDR_RAM_HIGHADDR_OFFSET": {
+            "value": "0x00000002"
+          },
+          "PSU_DDR_RAM_LOWADDR_OFFSET": {
+            "value": "0x80000000"
+          },
+          "PSU__DDR_HIGH_ADDRESS_GUI_ENABLE": {
+            "value": "0"
+          },
+          "PSU__USE__M_AXI_GP2": {
+            "value": "0"
+          },
+          "PSU__USE__VIDEO": {
+            "value": "1"
+          }
+        }
+      },
+      "proc_sys_reset_0": {
+        "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
+        "ip_revision": "15",
+        "xci_name": "design_1_proc_sys_reset_0_0",
+        "xci_path": "ip\\design_1_proc_sys_reset_0_0\\design_1_proc_sys_reset_0_0.xci",
+        "inst_hier_path": "proc_sys_reset_0"
+      },
+      "clk_wiz_0": {
+        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
+        "ip_revision": "14",
+        "xci_name": "design_1_clk_wiz_0_0",
+        "xci_path": "ip\\design_1_clk_wiz_0_0\\design_1_clk_wiz_0_0.xci",
+        "inst_hier_path": "clk_wiz_0",
+        "parameters": {
+          "CLKIN1_JITTER_PS": {
+            "value": "103.11999999999999"
+          },
+          "CLKIN2_JITTER_PS": {
+            "value": "100.0"
+          },
+          "CLKOUT1_JITTER": {
+            "value": "89.723"
+          },
+          "CLKOUT1_PHASE_ERROR": {
+            "value": "76.847"
+          },
+          "CLKOUT1_REQUESTED_OUT_FREQ": {
+            "value": "148.500"
+          },
+          "CLKOUT2_JITTER": {
+            "value": "89.526"
+          },
+          "CLKOUT2_PHASE_ERROR": {
+            "value": "76.847"
+          },
+          "CLKOUT2_REQUESTED_OUT_FREQ": {
+            "value": "150.000"
+          },
+          "CLKOUT2_USED": {
+            "value": "true"
+          },
+          "MMCM_CLKFBOUT_MULT_F": {
+            "value": "15.500"
+          },
+          "MMCM_CLKIN1_PERIOD": {
+            "value": "10.313"
+          },
+          "MMCM_CLKIN2_PERIOD": {
+            "value": "10.000"
+          },
+          "MMCM_CLKOUT0_DIVIDE_F": {
+            "value": "10.125"
+          },
+          "MMCM_CLKOUT1_DIVIDE": {
+            "value": "10"
+          },
+          "MMCM_DIVCLK_DIVIDE": {
+            "value": "1"
+          },
+          "NUM_OUT_CLKS": {
+            "value": "2"
+          },
+          "OPTIMIZE_CLOCKING_STRUCTURE_EN": {
+            "value": "true"
+          },
+          "PRIM_SOURCE": {
+            "value": "Global_buffer"
+          },
+          "SECONDARY_SOURCE": {
+            "value": "Single_ended_clock_capable_pin"
+          },
+          "USE_INCLK_SWITCHOVER": {
+            "value": "false"
+          }
+        }
+      },
+      "util_vector_logic_0": {
+        "vlnv": "xilinx.com:ip:util_vector_logic:2.0",
+        "ip_revision": "4",
+        "xci_name": "design_1_util_vector_logic_0_0",
+        "xci_path": "ip\\design_1_util_vector_logic_0_0\\design_1_util_vector_logic_0_0.xci",
+        "inst_hier_path": "util_vector_logic_0",
+        "parameters": {
+          "C_OPERATION": {
+            "value": "not"
+          }
+        }
+      },
+      "v_tc_0": {
+        "vlnv": "xilinx.com:ip:v_tc:6.2",
+        "ip_revision": "8",
+        "xci_name": "design_1_v_tc_0_0",
+        "xci_path": "ip\\design_1_v_tc_0_0\\design_1_v_tc_0_0.xci",
+        "inst_hier_path": "v_tc_0",
+        "parameters": {
+          "HAS_AXI4_LITE": {
+            "value": "false"
+          },
+          "VIDEO_MODE": {
+            "value": "1080p"
+          },
+          "enable_detection": {
+            "value": "false"
+          }
+        }
+      },
+      "xlconstant_0": {
+        "vlnv": "xilinx.com:ip:xlconstant:1.1",
+        "ip_revision": "9",
+        "xci_name": "design_1_xlconstant_0_0",
+        "xci_path": "ip\\design_1_xlconstant_0_0\\design_1_xlconstant_0_0.xci",
+        "inst_hier_path": "xlconstant_0",
+        "parameters": {
+          "CONST_VAL": {
+            "value": "0"
+          }
+        }
+      },
+      "xlconstant_1": {
+        "vlnv": "xilinx.com:ip:xlconstant:1.1",
+        "ip_revision": "9",
+        "xci_name": "design_1_xlconstant_1_0",
+        "xci_path": "ip\\design_1_xlconstant_1_0\\design_1_xlconstant_1_0.xci",
+        "inst_hier_path": "xlconstant_1"
+      },
+      "display_pipeline_0": {
+        "vlnv": "xilinx.com:module_ref:display_pipeline:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_display_pipeline_0_0",
+        "xci_path": "ip\\design_1_display_pipeline_0_0\\design_1_display_pipeline_0_0.xci",
+        "inst_hier_path": "display_pipeline_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "display_pipeline",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "fb_rd_addr": {
+            "direction": "O",
+            "left": "17",
+            "right": "0"
+          },
+          "fb_rd_en": {
+            "direction": "O"
+          },
+          "fb_rd_data": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "track_update": {
+            "direction": "I"
+          },
+          "trk_state": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "trk_x": {
+            "direction": "I",
+            "left": "13",
+            "right": "0"
+          },
+          "trk_y": {
+            "direction": "I",
+            "left": "13",
+            "right": "0"
+          },
+          "pred_valid": {
+            "direction": "I"
+          },
+          "pred_y": {
+            "direction": "I",
+            "left": "13",
+            "right": "0"
+          },
+          "win_x0": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "win_x1": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "win_y0": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "win_y1": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "win_all": {
+            "direction": "I"
+          },
+          "rod_x": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "overlay_en": {
+            "direction": "I",
+            "left": "4",
+            "right": "0"
+          },
+          "vtc_active_video": {
+            "direction": "I"
+          },
+          "vtc_hsync": {
+            "direction": "I"
+          },
+          "vtc_vsync": {
+            "direction": "I"
+          },
+          "dp_pixel": {
+            "direction": "O",
+            "left": "35",
+            "right": "0"
+          },
+          "dp_de": {
+            "direction": "O"
+          },
+          "dp_hsync": {
+            "direction": "O"
+          },
+          "dp_vsync": {
+            "direction": "O"
+          }
+        }
+      },
+      "tracking_display_cdc_0": {
+        "vlnv": "xilinx.com:module_ref:tracking_display_cdc:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_tracking_display_cdc_0_0",
+        "xci_path": "ip\\design_1_tracking_display_cdc_0_0\\design_1_tracking_display_cdc_0_0.xci",
+        "inst_hier_path": "tracking_display_cdc_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "tracking_display_cdc",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "src_clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "src_rst",
+                "value_src": "constant"
+              }
+            }
+          },
+          "src_rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "src_trk_valid": {
+            "direction": "I"
+          },
+          "src_trk_state": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "src_trk_x": {
+            "direction": "I",
+            "left": "13",
+            "right": "0"
+          },
+          "src_trk_y": {
+            "direction": "I",
+            "left": "13",
+            "right": "0"
+          },
+          "src_trk_vx": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "src_trk_vy": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "src_pred_valid": {
+            "direction": "I"
+          },
+          "src_pred_y": {
+            "direction": "I",
+            "left": "13",
+            "right": "0"
+          },
+          "src_pred_frames": {
+            "direction": "I",
+            "left": "11",
+            "right": "0"
+          },
+          "src_evt_bounce": {
+            "direction": "I"
+          },
+          "src_evt_hit": {
+            "direction": "I"
+          },
+          "src_trk_frame": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "src_win_x0": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "src_win_x1": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "src_win_y0": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "src_win_y1": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "src_win_all": {
+            "direction": "I"
+          },
+          "dst_clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "dst_rst",
+                "value_src": "constant"
+              }
+            }
+          },
+          "dst_rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "dst_frame_commit": {
+            "direction": "I"
+          },
+          "dst_track_update": {
+            "direction": "O"
+          },
+          "dst_trk_state": {
+            "direction": "O",
+            "left": "1",
+            "right": "0"
+          },
+          "dst_trk_x": {
+            "direction": "O",
+            "left": "13",
+            "right": "0"
+          },
+          "dst_trk_y": {
+            "direction": "O",
+            "left": "13",
+            "right": "0"
+          },
+          "dst_trk_vx": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "dst_trk_vy": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "dst_pred_valid": {
+            "direction": "O"
+          },
+          "dst_pred_y": {
+            "direction": "O",
+            "left": "13",
+            "right": "0"
+          },
+          "dst_pred_frames": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "dst_evt_bounce": {
+            "direction": "O"
+          },
+          "dst_evt_hit": {
+            "direction": "O"
+          },
+          "dst_trk_frame": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "dst_win_x0": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "dst_win_x1": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "dst_win_y0": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "dst_win_y1": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "dst_win_all": {
+            "direction": "O"
+          }
+        }
+      },
+      "display_frame_commit_0": {
+        "vlnv": "xilinx.com:module_ref:display_frame_commit:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_display_frame_commit_0_0",
+        "xci_path": "ip\\design_1_display_frame_commit_0_0\\design_1_display_frame_commit_0_0.xci",
+        "inst_hier_path": "display_frame_commit_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "display_frame_commit",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "vtc_vsync": {
+            "direction": "I"
+          },
+          "frame_commit": {
+            "direction": "O"
+          }
+        }
+      },
+      "xlconstant_2": {
+        "vlnv": "xilinx.com:ip:xlconstant:1.1",
+        "ip_revision": "9",
+        "xci_name": "design_1_xlconstant_2_0",
+        "xci_path": "ip\\design_1_xlconstant_2_0\\design_1_xlconstant_2_0.xci",
+        "inst_hier_path": "xlconstant_2",
+        "parameters": {
+          "CONST_VAL": {
+            "value": "600"
+          },
+          "CONST_WIDTH": {
+            "value": "10"
+          }
+        }
+      },
+      "xlconstant_3": {
+        "vlnv": "xilinx.com:ip:xlconstant:1.1",
+        "ip_revision": "9",
+        "xci_name": "design_1_xlconstant_3_0",
+        "xci_path": "ip\\design_1_xlconstant_3_0\\design_1_xlconstant_3_0.xci",
+        "inst_hier_path": "xlconstant_3",
+        "parameters": {
+          "CONST_VAL": {
+            "value": "31"
+          },
+          "CONST_WIDTH": {
+            "value": "5"
+          }
+        }
+      },
+      "temp_framebuffer_0": {
+        "vlnv": "xilinx.com:module_ref:temp_framebuffer:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_temp_framebuffer_0_0",
+        "xci_path": "ip\\design_1_temp_framebuffer_0_0\\design_1_temp_framebuffer_0_0.xci",
+        "inst_hier_path": "temp_framebuffer_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "temp_framebuffer",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I"
+          },
+          "rd_en": {
+            "direction": "I"
+          },
+          "rd_addr": {
+            "direction": "I",
+            "left": "17",
+            "right": "0"
+          },
+          "rd_data": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
+      }
+    },
+    "nets": {
+      "clk_wiz_0_clk_out1": {
+        "ports": [
+          "clk_wiz_0/clk_out1",
+          "proc_sys_reset_0/slowest_sync_clk",
+          "v_tc_0/clk",
+          "zynq_ultra_ps_e_0/dp_video_in_clk",
+          "display_pipeline_0/clk",
+          "tracking_display_cdc_0/dst_clk",
+          "display_frame_commit_0/clk",
+          "temp_framebuffer_0/clk"
+        ]
+      },
+      "clk_wiz_0_locked": {
+        "ports": [
+          "clk_wiz_0/locked",
+          "proc_sys_reset_0/dcm_locked"
+        ]
+      },
+      "display_frame_commit_0_frame_commit": {
+        "ports": [
+          "display_frame_commit_0/frame_commit",
+          "tracking_display_cdc_0/dst_frame_commit"
+        ]
+      },
+      "display_pipeline_0_dp_de": {
+        "ports": [
+          "display_pipeline_0/dp_de",
+          "zynq_ultra_ps_e_0/dp_live_video_in_de"
+        ]
+      },
+      "display_pipeline_0_dp_hsync": {
+        "ports": [
+          "display_pipeline_0/dp_hsync",
+          "zynq_ultra_ps_e_0/dp_live_video_in_hsync"
+        ]
+      },
+      "display_pipeline_0_dp_pixel": {
+        "ports": [
+          "display_pipeline_0/dp_pixel",
+          "zynq_ultra_ps_e_0/dp_live_video_in_pixel1"
+        ]
+      },
+      "display_pipeline_0_dp_vsync": {
+        "ports": [
+          "display_pipeline_0/dp_vsync",
+          "zynq_ultra_ps_e_0/dp_live_video_in_vsync"
+        ]
+      },
+      "display_pipeline_0_fb_rd_addr": {
+        "ports": [
+          "display_pipeline_0/fb_rd_addr",
+          "temp_framebuffer_0/rd_addr"
+        ]
+      },
+      "display_pipeline_0_fb_rd_en": {
+        "ports": [
+          "display_pipeline_0/fb_rd_en",
+          "temp_framebuffer_0/rd_en"
+        ]
+      },
+      "proc_sys_reset_0_peripheral_aresetn": {
+        "ports": [
+          "proc_sys_reset_0/peripheral_aresetn",
+          "v_tc_0/resetn"
+        ]
+      },
+      "proc_sys_reset_0_peripheral_reset": {
+        "ports": [
+          "proc_sys_reset_0/peripheral_reset",
+          "display_pipeline_0/rst",
+          "tracking_display_cdc_0/dst_rst",
+          "display_frame_commit_0/rst"
+        ]
+      },
+      "temp_framebuffer_0_rd_data": {
+        "ports": [
+          "temp_framebuffer_0/rd_data",
+          "display_pipeline_0/fb_rd_data"
+        ]
+      },
+      "tracking_display_cdc_0_dst_pred_valid": {
+        "ports": [
+          "tracking_display_cdc_0/dst_pred_valid",
+          "display_pipeline_0/pred_valid"
+        ]
+      },
+      "tracking_display_cdc_0_dst_pred_y": {
+        "ports": [
+          "tracking_display_cdc_0/dst_pred_y",
+          "display_pipeline_0/pred_y"
+        ]
+      },
+      "tracking_display_cdc_0_dst_track_update": {
+        "ports": [
+          "tracking_display_cdc_0/dst_track_update",
+          "display_pipeline_0/track_update"
+        ]
+      },
+      "tracking_display_cdc_0_dst_trk_state": {
+        "ports": [
+          "tracking_display_cdc_0/dst_trk_state",
+          "display_pipeline_0/trk_state"
+        ]
+      },
+      "tracking_display_cdc_0_dst_trk_x": {
+        "ports": [
+          "tracking_display_cdc_0/dst_trk_x",
+          "display_pipeline_0/trk_x"
+        ]
+      },
+      "tracking_display_cdc_0_dst_trk_y": {
+        "ports": [
+          "tracking_display_cdc_0/dst_trk_y",
+          "display_pipeline_0/trk_y"
+        ]
+      },
+      "tracking_display_cdc_0_dst_win_all": {
+        "ports": [
+          "tracking_display_cdc_0/dst_win_all",
+          "display_pipeline_0/win_all"
+        ]
+      },
+      "tracking_display_cdc_0_dst_win_x0": {
+        "ports": [
+          "tracking_display_cdc_0/dst_win_x0",
+          "display_pipeline_0/win_x0"
+        ]
+      },
+      "tracking_display_cdc_0_dst_win_x1": {
+        "ports": [
+          "tracking_display_cdc_0/dst_win_x1",
+          "display_pipeline_0/win_x1"
+        ]
+      },
+      "tracking_display_cdc_0_dst_win_y0": {
+        "ports": [
+          "tracking_display_cdc_0/dst_win_y0",
+          "display_pipeline_0/win_y0"
+        ]
+      },
+      "tracking_display_cdc_0_dst_win_y1": {
+        "ports": [
+          "tracking_display_cdc_0/dst_win_y1",
+          "display_pipeline_0/win_y1"
+        ]
+      },
+      "util_vector_logic_0_Res": {
+        "ports": [
+          "util_vector_logic_0/Res",
+          "proc_sys_reset_0/ext_reset_in"
+        ]
+      },
+      "v_tc_0_active_video_out": {
+        "ports": [
+          "v_tc_0/active_video_out",
+          "display_pipeline_0/vtc_active_video"
+        ]
+      },
+      "v_tc_0_hsync_out": {
+        "ports": [
+          "v_tc_0/hsync_out",
+          "display_pipeline_0/vtc_hsync"
+        ]
+      },
+      "v_tc_0_vsync_out": {
+        "ports": [
+          "v_tc_0/vsync_out",
+          "display_pipeline_0/vtc_vsync",
+          "display_frame_commit_0/vtc_vsync"
+        ]
+      },
+      "xlconstant_0_dout": {
+        "ports": [
+          "xlconstant_0/dout",
+          "v_tc_0/sof_state",
+          "proc_sys_reset_0/aux_reset_in",
+          "proc_sys_reset_0/mb_debug_sys_rst"
+        ]
+      },
+      "xlconstant_1_dout": {
+        "ports": [
+          "xlconstant_1/dout",
+          "v_tc_0/clken",
+          "v_tc_0/gen_clken"
+        ]
+      },
+      "xlconstant_2_dout": {
+        "ports": [
+          "xlconstant_2/dout",
+          "display_pipeline_0/rod_x"
+        ]
+      },
+      "xlconstant_3_dout": {
+        "ports": [
+          "xlconstant_3/dout",
+          "display_pipeline_0/overlay_en"
+        ]
+      },
+      "zynq_ultra_ps_e_0_pl_clk0": {
+        "ports": [
+          "zynq_ultra_ps_e_0/pl_clk0",
+          "clk_wiz_0/clk_in1"
+        ]
+      },
+      "zynq_ultra_ps_e_0_pl_resetn0": {
+        "ports": [
+          "zynq_ultra_ps_e_0/pl_resetn0",
+          "util_vector_logic_0/Op1",
+          "clk_wiz_0/reset"
+        ]
+      }
+    }
+  }
+}
