@@ -1,0 +1,44 @@
+tb_ball_track: directed tests for ball_track.v
+1. steady ball, seen every frame
+  PASS  locked
+  PASS  speed = (5, 2) px/frame
+  PASS  sighting count reached 8
+  PASS  prediction at the rod within 1 px (bounces off a wall)
+        predicted y 282.00, true 282.00, in 70 frames
+2. fast ball, only seen every 3rd frame (hides under rods)
+  FAIL  speed from 2 sightings 3 frames apart = (21, 7)
+        speed (0.00, 0.00)   (Kevin's v4: needed 2 sightings in a row)
+  FAIL  predicting already
+3. a player hits the ball: the old speed is thrown away
+  FAIL  hit seen, sighting count back to 1
+  FAIL  old speed thrown away (v4 could keep it)
+  PASS  no prediction until the new speed is known
+  PASS  new speed (-8, 3) from the next sighting
+4. end-wall bounce while hidden
+  FAIL  no hit: the bounce was predicted, now moving left
+        x 578.00 speed 9.50
+5. behind the goalie rod coming back: not a shot
+  PASS  no prediction for a ball behind the rod
+  PASS  in front of the rod coming at it: predicted y = 150
+6. side-wall bounce while coasting
+  PASS  bounce predicted, moving up now
+7. lost: coasts coast_max frames, then searches
+  PASS  still coasting after 15 frames
+  PASS  searching after 16
+8. second sighting impossibly far away: start over there
+  FAIL  new track at the far sighting
+9. search window while the speed is unknown
+  FAIL  window is +/- (24 + 24) after a first sighting
+  PASS  back to +/- 24 once the speed is known
+10. half-hidden sighting (partly under a mask)
+  FAIL  speed moved by only half the usual amount (0.25, not 0.5)
+        speed 6.500
+11. defending the LEFT goal (rod x = 122)
+  PASS  ball coming left: predicted at the left rod
+        predicted y 107.38, true 107.33
+  PASS  ball going right: no prediction
+12. timing
+  PASS  every frame answered in < 500 clocks
+        longest frame: 44 clocks
+
+8 FAILED
