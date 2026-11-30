@@ -1,0 +1,17 @@
+
+Checks (display_hud.ppm):
+  PASS path at x=420 near y=290 (before bounce)
+  PASS no path at x=420 far from it            
+  PASS path touches the wall at x=445, y=311   
+  PASS path at x=500 near y=263 (after bounce) 
+  PASS path at x=550 near y=219                
+  PASS no path past the rod (x=570)            
+  PASS no path behind the ball (x=380)         
+  PASS target box: top edge at (555, 206)      
+  PASS target box: left edge at (547, 214)     
+  PASS crosshair still on the ball (green)     
+  PASS text block (row 2, col 2) is green      
+  PASS text: next cell is blank (black panel)  
+  PASS boxed text: dark box between letters    
+
+PASS

@@ -1,0 +1,76 @@
+{
+ "_comment": "Measured from 4 photos of the live view (Nov 28). Camera pixels. If the camera has moved, run: vision.py rods --apply (it refines these masks), and fix crop/walls by eye.",
+ "thresh": 25,
+ "mode": "diff",
+ "brightonly": 1,
+ "autorelearn": 1,
+ "rescue": 0,
+ "showmasks": 1,
+ "crop": [
+  98,
+  585,
+  60,
+  320
+ ],
+ "min": 100,
+ "max": 600,
+ "area": 160,
+ "alpha": 128,
+ "beta": 32,
+ "rod": 555,
+ "_rod_note": "rod = 555 is the RIGHT goalie rod (rod 8); use 122 for the LEFT goalie rod (rod 1)",
+ "hit": 12,
+ "walls": [
+  70,
+  312
+ ],
+ "xwalls": [
+  106,
+  578
+ ],
+ "_xwalls_note": "xwalls = columns the ball CENTRE reaches at the end walls (measured from the photos): the tracker bounces the ball off them",
+ "win": 24,
+ "coast": 15,
+ "masks": [
+  [
+   118,
+   140,
+   -9
+  ],
+  [
+   180,
+   202,
+   -10
+  ],
+  [
+   245,
+   267,
+   -11
+  ],
+  [
+   305,
+   327,
+   -14
+  ],
+  [
+   363,
+   385,
+   -13
+  ],
+  [
+   423,
+   445,
+   -10
+  ],
+  [
+   488,
+   510,
+   -7
+  ],
+  [
+   544,
+   566,
+   0
+  ]
+ ]
+}

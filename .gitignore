@@ -13,3 +13,7 @@
 *.log
 *.str
 *.wdb
+
+# Python
+__pycache__/
+*.pyc

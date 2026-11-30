@@ -1,0 +1,28 @@
+slow_off      track  93.2%  acq   1  det  52.6%  err 0.44/2.47  lock  52.6%  falseDet   0  falseLock   9  pred 2.1/10.4  (vis 213)
+medium_off    track  96.4%  acq   2  det  53.5%  err 0.64/3.33  lock  58.1%  falseDet   0  falseLock   4  pred 1.9/5.1  (vis 215)
+fast_off      track  86.0%  acq   2  det  44.6%  err 1.12/4.96  lock  55.4%  falseDet   0  falseLock  22  pred 1.2/4.6  (vis 193)
+vfast_off     track  28.8%  acq   4  det  15.6%  err 4.46/9.06  lock  19.4%  falseDet   1  falseLock  81  pred -/-  (vis 160)
+medium_on     track  90.9%  acq   2  det  53.5%  err 0.90/3.46  lock  57.7%  falseDet   0  falseLock  12  pred 1.6/4.6  (vis 215)
+fast_on       track  80.5%  acq   2  det  42.5%  err 1.20/5.90  lock  53.9%  falseDet   0  falseLock  29  pred 1.0/3.8  (vis 193)
+wall_on       track  93.2%  acq   6  det  54.6%  err 0.26/2.88  lock  56.9%  falseDet   0  falseLock   4  pred 0.5/1.1  (vis 218)
+wall_off      track  94.1%  acq   6  det  57.8%  err 0.31/2.79  lock  58.3%  falseDet   0  falseLock   5  pred 0.6/1.6  (vis 218)
+medium_lo     track  78.6%  acq   3  det  35.3%  err 0.48/1.69  lock  35.3%  falseDet   0  falseLock  19  pred 1.0/4.5  (vis 215)
+stop_off      track  99.6%  acq   1  det  85.6%  err 0.09/1.56  lock  86.9%  falseDet   0  falseLock   0  pred -/-  (vis 236)
+kicks_off     track  76.2%  acq   2  det  44.7%  err 0.63/3.25  lock  48.1%  falseDet  25  falseLock  54  pred 1.9/5.2  (vis 235)
+kicks_on      track  81.2%  acq   2  det  47.2%  err 0.95/3.48  lock  52.3%  falseDet  11  falseLock  37  pred 1.9/4.6  (vis 235)
+wires_off     track  96.4%  acq   2  det  47.9%  err 0.63/3.31  lock  52.1%  falseDet   0  falseLock   4  pred 2.0/5.3  (vis 215)
+shake_off     track  96.4%  acq   2  det  50.2%  err 0.63/3.35  lock  54.9%  falseDet   0  falseLock   4  pred 2.3/5.2  (vis 215)
+light_change  track  63.0%  acq   2  det  33.8%  err 0.63/3.38  lock  37.9%  falseDet   0  falseLock   5  pred 1.7/4.9  (vis 195)
+game2_off     track  64.3%  acq   4  det  31.6%  err 1.29/6.56  lock  39.7%  falseDet  15  falseLock  76  pred 0.9/7.3  (vis 297)
+game2_on      track  67.3%  acq   4  det  33.0%  err 1.72/6.55  lock  42.8%  falseDet   9  falseLock  68  pred 1.7/9.6  (vis 297)
+fast_off_shortexp track  86.0%  acq   2  det  50.3%  err 0.46/2.39  lock  51.3%  falseDet   0  falseLock  24  pred 0.6/3.2  (vis 193)
+vfast_off_shortexp track  41.9%  acq   4  det  26.9%  err 0.79/4.26  lock  31.4%  falseDet   0  falseLock  83  pred -/-  (vis 156)
+drop_noisy    track  95.0%  acq   4  det  54.9%  err 0.58/3.36  lock  58.8%  falseDet   0  falseLock   3  pred 2.8/10.5  (vis 153)
+drill_off_a   track  47.5%  shots  8  save-able  50.0%  predGood  27.5%  predBad 12.5%  predErr 7.1  falsePred  6.4%  falseLock 175
+drill_on_a    track  56.5%  shots  5  save-able  80.0%  predGood  45.5%  predBad  7.8%  predErr 6.4  falsePred 17.2%  falseLock 146
+drill_off_b   track  43.9%  shots  6  save-able 100.0%  predGood  50.0%  predBad  0.0%  predErr 5.5  falsePred  9.2%  falseLock 189
+drill_on_b    track  50.0%  shots  6  save-able  50.0%  predGood  42.6%  predBad  2.1%  predErr 1.3  falsePred 52.5%  falseLock 152
+slowshot_off  track  47.1%  shots  2  save-able  50.0%  predGood  53.8%  predBad  7.7%  predErr 1.2  falsePred 20.8%  falseLock 142
+slowshot_on   track  43.2%  shots  3  save-able 100.0%  predGood  34.1%  predBad 15.9%  predErr 8.4  falsePred 40.3%  falseLock 178
+rally_off     track  68.0%  shots  1  save-able   0.0%  predGood   0.0%  predBad  0.0%  predErr -  falsePred  3.8%  falseLock  86
+rally_on      track  70.2%  shots  1  save-able   0.0%  predGood   0.0%  predBad  0.0%  predErr -  falsePred  3.8%  falseLock  78
