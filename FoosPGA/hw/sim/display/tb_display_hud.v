@@ -11,8 +11,11 @@
 //   Checks the path at a few columns, the target box, and the text pixels.
 //   Writes the frame to display_hud.ppm.
 //
-//   iverilog -g2005 -o tb_dh tb_display_hud.v display_v2.v display_overlay.v \
-//            hud_path.v hud_text.v hud_font.v display.v display_framebuffer.v
+//   (from hw/sim/display, where table_p3.hex is)
+//   iverilog -g2005 -o tb_dh tb_display_hud.v ../../rtl/display/display_v2.v \
+//            ../../rtl/display/display_overlay.v ../../rtl/display/hud_path.v \
+//            ../../rtl/display/hud_text.v ../../rtl/display/hud_font.v \
+//            ../../rtl/display/display.v ../../rtl/display/display_framebuffer.v
 //   vvp tb_dh                                     (a few minutes)
 // =============================================================================
 `timescale 1ns / 1ps

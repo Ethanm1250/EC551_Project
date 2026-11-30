@@ -9,8 +9,11 @@
 //   inside the masks, and the crosshair / rod line still drawn.
 //   Writes the frame to display_masks.ppm.
 //
-//   iverilog -g2012 -o tb_dm tb_display_masks.v display_v2.v display_overlay.v \
-//            hud_path.v hud_text.v hud_font.v display.v display_framebuffer.v && vvp tb_dm
+//   (from hw/sim/display)
+//   iverilog -g2012 -o tb_dm tb_display_masks.v ../../rtl/display/display_v2.v \
+//            ../../rtl/display/display_overlay.v ../../rtl/display/hud_path.v \
+//            ../../rtl/display/hud_text.v ../../rtl/display/hud_font.v \
+//            ../../rtl/display/display.v ../../rtl/display/display_framebuffer.v && vvp tb_dm
 // =============================================================================
 `timescale 1ns / 1ps
 

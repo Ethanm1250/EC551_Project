@@ -34,7 +34,7 @@
 //   (from hw/)
 //   iverilog -g2005 -o tb_vt sim/vision/tb_vision_tracker.v rtl/vision/tracker/vision_tracker.v \
 //            rtl/vision/tracker/vision_regs.v rtl/vision/tracker/ball_detect.v \
-//            rtl/vision/tracker/ball_track.v
+//            rtl/vision/tracker/ball_track.v rtl/vision/tracker/track_log.v
 //   vvp tb_vt          (takes ~10 minutes: it simulates every pixel)
 // =============================================================================
 
