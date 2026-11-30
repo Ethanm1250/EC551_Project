@@ -148,9 +148,19 @@ def main():
                    help="exposure in lines (clamped to VTS - 25)")
     p.add_argument("--gain", type=int, default=0x10, help="gain, 0x10 = 1x")
     p.add_argument("--stop", action="store_true", help="just stop streaming and exit")
+    p.add_argument("--axi", action="store_true",
+                   help="talk to the FPGA's AXI IIC directly instead of /dev/i2c-N")
     args = p.parse_args()
 
-    bus = Bus(args.bus)
+    # Use the Linux I2C driver if its bus exists; otherwise talk to the FPGA's
+    # AXI IIC directly through /dev/mem (see axi_iic.py: the Linux driver
+    # freezes this board, so the overlay no longer loads it).
+    if os.path.exists(f"/dev/i2c-{args.bus}") and not args.axi:
+        bus = Bus(args.bus)
+    else:
+        from axi_iic import AxiIicBus
+        print("using the AXI IIC directly (no Linux I2C driver)")
+        bus = AxiIicBus()
 
     # 1. Point the switch at the camera. The switch forgets this on every
     #    power-down or bitstream reload, so we always do it.
