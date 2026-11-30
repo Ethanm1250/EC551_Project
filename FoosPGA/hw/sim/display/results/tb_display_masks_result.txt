@@ -1,0 +1,15 @@
+
+Checks (display_masks.ppm):
+  mask 0 left edge, row 0     (110,0): got 00ffff want 00ffff
+  mask 0 right edge, row 0    (130,0): got 00ffff want 00ffff
+  mask 0 dash gap (row 4..7)  (109,5): got 353535 want 353535
+  mask 0 right edge, row 128  (114,128): got 00ffff want 00ffff
+  inside mask 0 (camera)      (120,1): got 373737 want 373737
+  mask 0 leans: row 256 at 78 (78,256): got 00ffff want 00ffff
+  mask 0 leans: not at 110    (110,256): got 353535 want 353535
+  mask 1 left edge            (270,66): got 00ffff want 00ffff
+  mask 2 is OFF: no line      (430,1): got 5d5d5d want 5d5d5d
+  crosshair (green)           (200,150): got 00ff00 want 00ff00
+  rod line (blue)             (600,9): got 0080ff want 0080ff
+
+PASS
