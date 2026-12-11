@@ -235,7 +235,43 @@ python3 replay_plot.py game.csv --bg table.pgm --table 121x70
 predicted paths 20 / 10 / 5 frames before, and a chart of the predicted
 crossing as the ball came in (how early it was right). It works on any
 computer with `pip install numpy matplotlib`: copy `game.csv` and
-`game.csv.json` over. This is also the data the replay will use.
+`game.csv.json` over.
+
+**Recording a game with video** (log + camera frames, for replays):
+
+```bash
+sudo python3 vision.py record game --seconds 30     # up to 38 s
+```
+
+This grabs camera frames (~70 per second reach Linux) while the FPGA logs
+every tracker frame, then freezes the log and saves four files:
+
+| File | What |
+|---|---|
+| `game.csv` | every tracker frame (210 fps) |
+| `game.csv.json` | the settings and the measured frame rate |
+| `game_frames.bin` | the camera frames, raw 640×400 bytes each |
+| `game_frames.csv` | which log record each camera frame belongs to |
+
+Don't run `vision.py hud` and `record` from two scripts reading the log at
+the same moment: they share one log read register. The HUD now waits while
+the log is frozen, so running `run_demo.sh` alongside `record` is fine.
+
+On a laptop (`pip install numpy matplotlib`, plus `ffmpeg` for the video):
+
+```bash
+python3 replay_plot.py game.csv --frames game_frames.bin --table 119.38x68.58 --out plots
+python3 replay_video.py game.csv --frames game_frames.bin --table 119.38x68.58 \
+        --keep "6.8-10.3,14.7-17.6" --ff 4 --slow 0.25 --replay -o replay.mp4
+```
+
+- `replay_plot.py --frames`: each shot plot is drawn on the real camera frame
+  from the moment the shot started.
+- `replay_video.py`: the real frames with the tracked path, predicted path,
+  speed and accuracy drawn over them. `--keep` picks the clips (seconds),
+  `--ff` fast-forwards idle play, `--slow` slows down around shots,
+  `--replay` plays each shot at full speed and then again slowed down,
+  `--speed 0.2` plays a whole short clip at one speed.
 
 ---
 

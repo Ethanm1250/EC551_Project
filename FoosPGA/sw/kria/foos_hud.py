@@ -81,16 +81,21 @@ class LogReader:
         self.lost = 0                       # records we were too slow for
 
     def read_range(self, first, n):
-        """n records starting at ring index `first` (oldest first)."""
+        """n records starting at ring index `first` (oldest first).
+        The read address is set again for EVERY record: LOG_RADDR is one register
+        shared by every program reading the log (the HUD and `vision.py log/record`),
+        so one reader must never rely on where another left it."""
         r = self.r
-        r.wr(LOG_RADDR, first % LOG_SIZE)
         out = []
-        for _ in range(n):
+        for i in range(n):
+            r.wr(LOG_RADDR, (first + i) % LOG_SIZE)
             w = [r.rd(LOG_DATA0 + 4 * j) for j in range(4)]   # (reading word 0 steps on)
             out.append(decode(*w))
         return out
 
     def new_records(self):
+        if self.r.rd(0x00) >> 13 & 1:       # someone is saving the log (frozen): keep out
+            return []
         head = self.r.rd(LOG_HEAD) & 0x1FFF
         count = self.r.rd(LOG_COUNT)
         n = (count - self.last) & 0xFFFFFFFF
@@ -448,6 +453,7 @@ def save_log(r, path, seconds=None, fps=210.0, settings=None):
     n = LOG_SIZE if seconds is None else int(seconds * fps)
     ctrl = r.rd(0x00)
     r.wr(0x00, ctrl | 1 << 13)                    # freeze the log while reading
+    time.sleep(0.2)                               # let a running HUD finish its read
     try:
         recs = LogReader(r).last_records(n)
     finally:

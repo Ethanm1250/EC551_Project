@@ -62,6 +62,11 @@ COMMANDS
     log file.csv [--seconds 39] save the tracker's last frames (up to ~39 s) to a CSV
                                 (+ file.csv.json with the settings): for replays
                                 and for checking the tracker afterwards
+    record NAME [--seconds 30]  play for --seconds while camera frames are copied out
+                                as fast as Linux can, then save the tracker log too:
+                                NAME.csv (+ .json), NAME_frames.bin (raw 640x400 frames),
+                                NAME_frames.csv (which log record each frame belongs to).
+                                For replay_video.py --frames NAME_frames.bin
 
     display extras (set): path=1|0 (predicted path) text=1|0 (stats text)
                           blend=1|0 (path mixed with the picture, or solid)
@@ -362,6 +367,60 @@ def cmd_snap(path):
     print(f"saved {path} ({W} x {H}); pixel coordinates in it = camera coordinates")
 
 
+def cmd_record(r, name, seconds, settings):
+    """Copy camera frames out for `seconds` while the game is played, then save
+    the tracker log for the same time. Each saved frame is tagged with the
+    tracker's frame count (LOG_COUNT) read right after the copy, so the replay
+    can put every frame under the right log record."""
+    import numpy as np
+    import foos_hud as hud
+    seconds = min(seconds, 38.0)                       # the log only holds ~39 s
+    g = FrameGrab()
+    cap = int(seconds * 80) + 10                       # room for up to 80 frames/s
+    frames = np.empty((cap, H, W), np.uint8)
+    counts, times = [], []
+    print(f"recording {seconds:.0f} s -- play now! (Ctrl+C stops early)")
+    t0 = time.time()
+    try:
+        while time.time() - t0 < seconds and len(counts) < cap:
+            frames[len(counts)] = g.grab()
+            counts.append(r.rd(hud.LOG_COUNT))
+            times.append(time.time() - t0)
+    except KeyboardInterrupt:
+        pass
+    n = len(counts)
+    dt = times[-1] if n > 1 else 1.0
+    print(f"{n} frames in {dt:.1f} s = {n / dt:.1f} frames/s copied out")
+
+    # the tracker log, frozen so it lines up with LOG_COUNT
+    ctrl = r.rd(CTRL)
+    r.wr(CTRL, ctrl | 1 << 13)
+    time.sleep(0.2)                                    # let a running HUD finish its read
+    try:
+        count_end = r.rd(hud.LOG_COUNT)
+        nrec = min(hud.LOG_SIZE, int((time.time() - t0 + 1.0) * 210), count_end)
+        recs = hud.LogReader(r).last_records(nrec)
+    finally:
+        r.wr(CTRL, ctrl & ~(1 << 13) & ~(1 << 16))
+    first = count_end - len(recs)                      # LOG_COUNT of record 0
+    fps = (counts[-1] - counts[0]) / (times[-1] - times[0]) if n > 1 else 210.0   # real camera rate
+    with open(name + ".csv", "w") as f:
+        f.write(",".join(hud.FIELDS) + "\n")
+        for i, q in enumerate(recs):
+            q["n"] = i
+            f.write(",".join(str(q[k]) for k in hud.FIELDS) + "\n")
+    with open(name + ".csv.json", "w") as f:
+        json.dump(dict(settings, fps=round(fps, 1), records=len(recs)), f, indent=1)
+    frames[:n].tofile(name + "_frames.bin")
+    with open(name + "_frames.csv", "w") as f:
+        f.write("frame,log_index,t\n")
+        for k in range(n):
+            f.write(f"{k},{(counts[k] - 1) - first},{times[k]:.4f}\n")
+    print(f"camera: {fps:.0f} frames/s (saved in {name}.csv.json for speeds and times)")
+    print(f"saved {name}.csv ({len(recs)} log records), {name}_frames.bin ({n} frames, "
+          f"{n * W * H / 1e6:.0f} MB) and {name}_frames.csv")
+
+
 def find_rods(np, still, act, crop, guesses=None):
     """Rods = long straight edges crossing the whole table (found in the still
     picture). With guesses [(x at the top row, lean), ...] (the current masks)
@@ -590,6 +649,10 @@ def main():
         secs = a.seconds if "--seconds" in sys.argv else None
         n = foos_hud.save_log(r, path, secs, settings=get_settings(r))
         print(f"saved {n} frames to {path} (+ {path}.json with the settings)")
+
+    elif a.cmd == "record":
+        cmd_record(r, a.args[0] if a.args else "game",
+                   a.seconds if "--seconds" in sys.argv else 30.0, get_settings(r))
 
     elif a.cmd == "grabtest":
         # how fast Linux can copy camera frames out (decides how a video replay works)
