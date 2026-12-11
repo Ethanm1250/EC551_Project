@@ -1,5 +1,9 @@
 # The ~30 s replay: what's in place, and how to build the rest
 
+> **Done (Dec 2026):** the replay was built as `sw/kria/replay_video.py`, fed by
+> `vision.py record` (log + camera frames from the snapshot BRAM). This plan is
+> kept for the design notes; how to run it is in `sw/kria/README_workflow.md` (5b).
+
 ## Already in place (v6)
 
 - **Every tracker frame of the last ~39 s is kept in the FPGA** (`track_log.v`,

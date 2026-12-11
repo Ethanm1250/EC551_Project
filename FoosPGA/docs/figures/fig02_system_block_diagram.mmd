@@ -1,0 +1,15 @@
+flowchart LR
+    CAM["OV9281 camera"] -->|MIPI CSI-2| VIS
+    SW["Linux + Python<br>(Zynq PS)"] <-->|"AXI-Lite<br>100 MHz"| VIS
+    subgraph VIS["Vision clock: 200 MHz"]
+        direction TB
+        RX["CSI-2 receiver (AMD IP)"] --> CAP["capture_top"]
+        CAP --> VT["vision_tracker<br>detect, track, log"]
+    end
+    subgraph DISP["Display clock: 148.5 MHz"]
+        direction TB
+        FB["display_framebuffer"] --> DPIPE["display_pipeline<br>overlay + HUD"]
+        CDC["tracking_display_cdc"] --> DPIPE
+    end
+    VIS -->|"pixels, ball,<br>prediction, HUD text"| DISP
+    DISP -->|1080p60| DPC["DisplayPort out<br>(Zynq PS)"]

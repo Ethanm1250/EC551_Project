@@ -1,0 +1,7 @@
+stateDiagram-v2
+    direction LR
+    [*] --> SEARCHING
+    SEARCHING --> LOCKED: ball found
+    LOCKED --> COASTING: not seen
+    COASTING --> LOCKED: seen again
+    COASTING --> SEARCHING: unseen for coast_max frames

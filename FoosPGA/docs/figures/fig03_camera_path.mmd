@@ -1,0 +1,6 @@
+flowchart LR
+    PS["ARM cores"] -->|I2C setup| CAM["OV9281<br>640×400"]
+    CAM -->|MIPI CSI-2| RX["CSI-2 RX<br>(AMD IP)"]
+    RX -->|AXI4-Stream| A2P["axis_to_pixel"]
+    RX --> MON["Stream<br>monitor"]
+    A2P --> OUT["Pixels to<br>tracker"]

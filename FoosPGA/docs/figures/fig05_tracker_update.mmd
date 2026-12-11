@@ -1,0 +1,10 @@
+flowchart LR
+    P["Predict<br>next position"] --> Q{"Seen?"}
+    Q -->|no| C["Coast"]
+    Q -->|yes| R{"Near the<br>prediction?"}
+    R -->|yes| U["Alpha-beta<br>update"]
+    R -->|"no: hit"| H["Restart<br>track"]
+    U --> X["Project to<br>goalie rod"]
+    C --> X
+    X --> W["Next search<br>window"]
+    H --> W
