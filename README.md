@@ -128,5 +128,4 @@ real-table simulator is in `FoosPGA/test/real_table_sim/README_TESTKIT.md`.
 - **Tracker fixes found on the real table:** a goal-mouth gap in the end walls
   (the coasting track bounces back out of the goal), and bounce loss in the
   prediction (`FoosPGA/docs/results/REAL_TABLE_RESULTS.md`).
-- **The FoosPGA capstone's robot goalie**, driven by this tracking:
-  `FoosPGA/docs/FOOSPGA_GOALIE_HANDOFF.md`.
+
