@@ -17,3 +17,6 @@
 # Python
 __pycache__/
 *.pyc
+
+# Vivado hardware-manager backups
+*.hw/backup/
