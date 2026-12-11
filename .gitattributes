@@ -4,3 +4,6 @@
 *.xsa binary
 *.ila binary
 *.bin binary
+*.pptx binary
+*.png binary
+*.npy binary

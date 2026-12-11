@@ -1,0 +1,15 @@
+flowchart TB
+    subgraph PP["Every pixel, as it arrives"]
+        direction LR
+        PIX["Pixel"] --> CMP["Compare with<br>background"]
+        BG[("Background<br>memory")] --> CMP
+        CMP --> MASK["Rod masks<br>and crop"]
+        MASK --> OPEN["3×3 speckle<br>filter"]
+    end
+    subgraph PF["Once per frame"]
+        direction LR
+        ACC["Sum x, y,<br>count"] --> CHK["Blob<br>checks"]
+        CHK -->|"x, y, area"| TRK["ball_track"]
+        TRK -->|"search window"| ACC
+    end
+    PP --> PF

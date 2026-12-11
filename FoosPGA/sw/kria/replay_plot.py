@@ -4,6 +4,8 @@ replay_plot.py -- how good was the tracker? Plots every shot in a saved log.
 
     sudo python3 vision.py log game.csv          (on the Kria: the last ~39 s)
     python3 replay_plot.py game.csv [--bg frame.pgm] [--table 120x68] [--out plots]
+    python3 replay_plot.py game.csv --frames game_frames.bin ...   (from vision.py record:
+        each shot is drawn on the real camera frame from when the shot started)
 
 For each shot at the defended rod it draws one picture:
   left : the table. The ball's real path (the tracker, thick line) and the
@@ -64,10 +66,23 @@ def predicted_path(x, y, vx, vy, rod, top, bot):
     return pts
 
 
-def plot_shot(plt, i, s, recs, st, settings, bg, out, units):
+def shot_start(recs, n0, back=40):
+    """Record where this shot started: walking back from the crossing along the
+    same track, the last hit (the strike), or the first sighting of the track."""
+    i = n0
+    while i > max(0, n0 - back) and recs[i - 1]["state"] != 0:
+        i -= 1
+        if recs[i]["hit"]:
+            return i
+    return i
+
+
+def plot_shot(plt, i, s, recs, st, settings, bg, out, units, frame_at=None):
     rod = settings["rod"]
     top, bot = settings["walls"]
     n0 = int(s["n_cross"])
+    if frame_at is not None:                      # the real camera frame from the strike
+        bg = frame_at(max(0, shot_start(recs, n0) - 1))
     lo, hi = max(0, n0 - 40), min(len(recs), n0 + 6)
     seg = recs[lo:hi]
     fig, (ax, ay) = plt.subplots(1, 2, figsize=(14, 5.2), gridspec_kw={"width_ratios": [1.6, 1]})
@@ -145,6 +160,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("csv")
     ap.add_argument("--bg", help="a camera picture (vision.py snap file.pgm) to draw under the paths")
+    ap.add_argument("--frames", help="frames from vision.py record (NAME_frames.bin, with NAME_frames.csv)")
     ap.add_argument("--table", default="120x68", help="playfield length x width in cm")
     ap.add_argument("--units", default="mph", choices=["mph", "kmh", "mps"])
     ap.add_argument("--lead", type=int, default=5)
@@ -172,10 +188,18 @@ def main():
         with open(a.bg, "rb") as f:
             f.readline(); f.readline(); f.readline()
             bg = np.frombuffer(f.read(), np.uint8).reshape(400, 640)
+    frame_at = None
+    if a.frames:
+        video = np.memmap(a.frames, np.uint8, "r").reshape(-1, 400, 640)
+        pairs = np.loadtxt(a.frames[:-4] + ".csv", delimiter=",", skiprows=1, ndmin=2)
+        log_index = pairs[:, 1].astype(int)
+        def frame_at(rec):                        # the newest frame copied out at or before rec
+            k = max(0, int(np.searchsorted(log_index, rec, side="right")) - 1)
+            return np.array(video[k])
     out = a.out or os.path.splitext(a.csv)[0] + "_plots"
     os.makedirs(out, exist_ok=True)
     for i, s in enumerate(shots):
-        plot_shot(plt, i, s, recs, st, settings, bg, out, a.units)
+        plot_shot(plt, i, s, recs, st, settings, bg, out, a.units, frame_at)
 
     # summary
     lines = [f"{len(recs)} frames ({len(recs) / fps:.1f} s at {fps:.0f} fps), {len(shots)} shots",

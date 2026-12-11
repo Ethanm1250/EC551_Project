@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph V["200 MHz vision domain"]
+        CAP["capture_top<br>pixel stream"]
+        TRK["vision_tracker<br>ball, prediction"]
+    end
+    subgraph D["148.5 MHz display domain"]
+        FB["display_framebuffer<br>640×400 frame<br>(dual-clock BRAM)"]
+        CDC["tracking_display_cdc<br>clock crossing"]
+        VTC["VTC + coord gen<br>1080p60 timing"]
+        RD["display_reader<br>2× scale, center"]
+        OVL["display_overlay<br>crosshair, trail,<br>masks, target"]
+        PATH["hud_path<br>predicted path"]
+        TXT["hud_text + hud_font<br>stats text"]
+        MIX["Blend + pack<br>gray → RGB888"]
+    end
+    CAP -->|pixels| FB
+    TRK -->|track| CDC
+    TRK -->|text writes| TXT
+    VTC --> RD
+    FB --> RD
+    RD --> MIX
+    CDC --> OVL
+    CDC --> PATH
+    PATH --> OVL
+    OVL --> MIX
+    TXT --> MIX
+    MIX -->|live video| DP["PS DisplayPort<br>→ monitor"]
