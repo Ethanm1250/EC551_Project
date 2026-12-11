@@ -1,5 +1,5 @@
-# FoosPGA: foosball ball tracking on an FPGA (EC551)
-
+# Foosball ball tracking on an FPGA (EC551)
+Ethan Manfredi, Kevin Zhang, Conor Ruane, Michael Salak
 A camera above a foosball table streams 640×400 frames at ~210 fps into an
 AMD Kria KV260. The FPGA finds the ball, tracks it, predicts where it will
 cross the goalie rod, and draws everything live on a monitor: the ball, its
